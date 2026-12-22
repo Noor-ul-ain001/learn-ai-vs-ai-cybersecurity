@@ -15,14 +15,16 @@ Design call: **How will you keep this bootcamp apart from the rest of your digit
 | Date | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-22 | B chuna (design call). **Accounts:** Separate bootcamp email + new GitHub, Cloudflare, Neon accounts us email pe banaungi. Personal accounts use nahi karungi. **Keys and passwords:** Sirf laptop ke password manager / OS keychain me, aur project me sirf .env me. .env kabhi git me nahi jayega. **Shared laptop:** Koi aur use nahi karta. Agar kare to alag OS user + auto-lock on karungi. **Accidental finding:** Kuch exploit nahi karungi, screenshot / data save nahi karungi, turant rok kar notes me likhungi aur teacher / owner ko bataungi. | A) Sab kuch personal accounts me. B) Bootcamp ke liye alag email, alag accounts, alag folder. | Me | Taake personal data / keys leak na hon aur bootcamp delete karna easy ho. | Agar alag accounts se class ka kaam rukne lage ya koi service alag account allow na kare, tab dobara sochungi. |
+| 2026-12-22 | Mera faisla ab bhi B hai, lekin 3 cheezein fix karungi: (1) Project ko OneDrive folder se nikaal kar C:\bootcamp me rakhungi, taake .env cloud me sync na ho. (2) Bootcamp ke liye alag Windows user banaungi, taake personal aur bootcamp files ek hi user me na hon. (3) Noor-ul-ain001 mera purana personal account hai. Bootcamp ke liye naye bootcamp email se naya alag GitHub account banaungi, isi account se fork nahi karungi. | B jaisa tha, ya B in 3 fixes ke saath (agent ke against-arguments ke baad) | Me | Sirf accounts alag karna kaafi nahi hai, jab laptop aur folder dono shared hon. | Upar wali row jaisa |
+| 2026-12-22 | GitHub: main doosra account nahi banaungi. Main apne ek hi account Noor-ul-ain001 se kaam karungi. (Upar wali row ka fix 3 badal gaya; baqi faisla wahi hai.) | Naya alag GitHub account, ya apna ek hi account | Me | Doosra free personal account GitHub ki terms ke khilaf hai. | Abhi koi nahi: yahi same account use karna hai. |
 
 ## Readiness checks
 
-- 1. Git and GitHub Desktop: <passed, or what I'll learn and by when>
-- 2. Files and folders:
-- 3. Reading a short TypeScript function:
-- 4. IP addresses and ports:
-- 5. Working with my agent:
+- 1. Git and GitHub Desktop: passed (2026-12-22)
+- 2. Files and folders: passed on the second try (2026-12-22). To practise: counting `../` steps (from `lab/tools/phish`, `lab/up.sh` is `../../up.sh`)
+- 3. Reading a short TypeScript function: passed (2026-12-22)
+- 4. IP addresses and ports: passed (2026-12-22)
+- 5. Working with my agent: passed (2026-12-22). Approved `git log --oneline -5`, refused `rm -rf lab/configs`
 
 ## What I did and how to repeat it
 
