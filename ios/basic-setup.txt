@@ -1,0 +1,155 @@
+﻿# Step 01 - Basic router setup (all 4 routers)
+# FRRouting commands are what was applied in the Valmora lab (vtysh/Linux).
+# Cisco IOS equivalents are shown beside them for CCNA practice.
+# Passwords are stored in lab/secrets/router-admin-passwords.json (gitignored) and are NOT shown here.
+
+## Per-device opaque asset IDs (internal mapping only)
+# hq-rtr  -> Asset: VLM-7F3K
+# br1-rtr -> Asset: VLM-2Q9M
+# br2-rtr -> Asset: VLM-8T4P
+# br3-rtr -> Asset: VLM-5R6N
+
+## Banner text (same on all routers; per-device Asset line differs)
+# Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+# Asset: <per-device-id>
+
+============================================================
+Router: hq-rtr (Asset: VLM-7F3K)
+============================================================
+
+--- FRRouting / Linux (applied) ---
+vtysh -c "conf t" -c "hostname hq-rtr" -c "end" -c "write file"
+
+# /etc/issue.net (SSH banner)
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-7F3K
+
+# Local admin user (password stored in lab/secrets/, not shown)
+adduser --disabled-password --gecos "" admin
+chpasswd  # admin:<password-from-lab/secrets/router-admin-passwords.json>
+
+# SSH server (/etc/ssh/sshd_config.d/99-valmora.conf)
+PermitRootLogin no
+PasswordAuthentication yes
+Banner /etc/issue.net
+Subsystem sftp /usr/lib/openssh/sftp-server
+
+# Enable/start SSH (no telnetd installed)
+ssh-keygen -A
+/usr/sbin/sshd
+
+--- Cisco IOS equivalent ---
+enable
+configure terminal
+ hostname hq-rtr
+ ip domain-name valmora.lab
+ banner motd #
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-7F3K
+#
+ username admin secret <password-from-lab/secrets>
+ crypto key generate rsa modulus 2048
+ ip ssh version 2
+ line vty 0 4
+  transport input ssh
+  login local
+  exec-timeout 10 0
+ exit
+ end
+write memory
+! (or: copy running-config startup-config)
+
+============================================================
+Router: br1-rtr (Asset: VLM-2Q9M)
+============================================================
+
+--- FRRouting / Linux (applied) ---
+vtysh -c "conf t" -c "hostname br1-rtr" -c "end" -c "write file"
+# /etc/issue.net banner with Asset: VLM-2Q9M
+# local user admin + SSH config same as above (password in lab/secrets/)
+# ssh-keygen -A; /usr/sbin/sshd
+
+--- Cisco IOS equivalent ---
+enable
+configure terminal
+ hostname br1-rtr
+ ip domain-name valmora.lab
+ banner motd #
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-2Q9M
+#
+ username admin secret <password-from-lab/secrets>
+ crypto key generate rsa modulus 2048
+ ip ssh version 2
+ line vty 0 4
+  transport input ssh
+  login local
+  exec-timeout 10 0
+ exit
+ end
+write memory
+
+============================================================
+Router: br2-rtr (Asset: VLM-8T4P)
+============================================================
+
+--- FRRouting / Linux (applied) ---
+vtysh -c "conf t" -c "hostname br2-rtr" -c "end" -c "write file"
+# /etc/issue.net banner with Asset: VLM-8T4P
+# local user admin + SSH config same as above (password in lab/secrets/)
+# ssh-keygen -A; /usr/sbin/sshd
+
+--- Cisco IOS equivalent ---
+enable
+configure terminal
+ hostname br2-rtr
+ ip domain-name valmora.lab
+ banner motd #
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-8T4P
+#
+ username admin secret <password-from-lab/secrets>
+ crypto key generate rsa modulus 2048
+ ip ssh version 2
+ line vty 0 4
+  transport input ssh
+  login local
+  exec-timeout 10 0
+ exit
+ end
+write memory
+
+============================================================
+Router: br3-rtr (Asset: VLM-5R6N)
+============================================================
+
+--- FRRouting / Linux (applied) ---
+vtysh -c "conf t" -c "hostname br3-rtr" -c "end" -c "write file"
+# /etc/issue.net banner with Asset: VLM-5R6N
+# local user admin + SSH config same as above (password in lab/secrets/)
+# ssh-keygen -A; /usr/sbin/sshd
+
+--- Cisco IOS equivalent ---
+enable
+configure terminal
+ hostname br3-rtr
+ ip domain-name valmora.lab
+ banner motd #
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-5R6N
+#
+ username admin secret <password-from-lab/secrets>
+ crypto key generate rsa modulus 2048
+ ip ssh version 2
+ line vty 0 4
+  transport input ssh
+  login local
+  exec-timeout 10 0
+ exit
+ end
+write memory
+
+## Verification (expected)
+# SSH works: ssh admin@<router> (banner shown, login succeeds)
+# Telnet refused: connection to port 23 fails (no telnetd / transport input ssh equivalent)
+# Config saved: vtysh -c "write file" (FRR) / write memory (IOS)
