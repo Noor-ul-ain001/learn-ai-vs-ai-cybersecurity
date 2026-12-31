@@ -2,7 +2,7 @@
 
 From the work-checker's code half: no AI in it, saved unedited. Folders checked: step-01-how-networks-work-and-cisco-ios, lab.
 
-**5 exception(s).**
+**4 exception(s).**
 
 ## Files
 
@@ -10,8 +10,7 @@ From the work-checker's code half: no AI in it, saved unedited. Folders checked:
 
 ## NOTES.md
 
-- step-01-how-networks-work-and-cisco-ios\NOTES.md: the Reflection needs three filled lines (learned; hard and how you got past it; next on your own).
-- step-01-how-networks-work-and-cisco-ios\NOTES.md: no hours recorded.
+- None found.
 
 ## FINDINGS.md: the loop
 
@@ -19,7 +18,7 @@ From the work-checker's code half: no AI in it, saved unedited. Folders checked:
 
 ## Git
 
-- None found.
+- step-01-how-networks-work-and-cisco-ios: work was committed before this step's NOTES.md (commit the design call first).
 
 ## Secrets
 

@@ -1,0 +1,33 @@
+== hq from hq-staff1
+Warning: Permanently added '10.66.10.1' (ED25519) to the list of known hosts.
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-7F3K
+hq-rtr
+admin
+SSH_OK
+curl: (7) Failed to connect to 10.66.10.1 port 23 after 0 ms: Could not connect to server
+== br1 from br1-staff1
+Warning: Permanently added '10.66.21.1' (ED25519) to the list of known hosts.
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-2Q9M
+br1-rtr
+admin
+SSH_OK
+curl: (7) Failed to connect to 10.66.21.1 port 23 after 1 ms: Could not connect to server
+== br2 from br2-staff1
+Warning: Permanently added '10.66.22.1' (ED25519) to the list of known hosts.
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-8T4P
+br2-rtr
+admin
+SSH_OK
+curl: (7) Failed to connect to 10.66.22.1 port 23 after 0 ms: Could not connect to server
+== br3 from br3-staff1
+Warning: Permanently added '10.66.23.1' (ED25519) to the list of known hosts.
+Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized.
+Asset: VLM-5R6N
+br3-rtr
+admin
+SSH_OK
+curl: (7) Failed to connect to 10.66.23.1 port 23 after 0 ms: Could not connect to server
+

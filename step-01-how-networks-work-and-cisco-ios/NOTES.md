@@ -16,6 +16,8 @@ Design call: **What should every Valmora router's login banner say, and what mus
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-30 | A: "Authorized access only. Unauthorized use is prohibited and may be monitored/logged. Disconnect if not authorized." Must never reveal: device model/software version, internal hostnames/topology, admin names/contacts/emails, IP/network details, or "Welcome" wording. (design call) | A generic warning; B Valmora-named warning; C detailed/banner with system info (rejected) | Me | Legal warning mil jati hai baghair org ka naam ya system ki info leak kiye; attacker ko target confirm nahi hota. | Agar legal/compliance likh kar bole ke ownership ka naam banner mein lazmi hai, to B par chala jaunga. |
 
+Note: this design call was not committed before the work. It went into the same commit as the rest of the step (`98a9afd`).
+
 ## What I did and how to repeat it
 
 - 2026-12-30: Checked lab status with `bash lab/status.sh` (13/13 nodes up). Found data-plane links missing (only lo/eth0 on routers); with approval ran `bash lab/down.sh` then `bash lab/up.sh` to recreate lab. Verified eth1-eth5 back on hq-rtr.
@@ -78,6 +80,19 @@ I verified 5 claims in `evidence/first.pcap` myself:
 - IOS equivalents written to `ios/basic-setup.txt`.
 - Note: temp data-plane IPs/routes added earlier for capture are still present (not saved to FRR startup config except hostname). A reload would lose temp IPs.
 
+## Instruction 7 - restart test on br1-rtr (agent ran it, 2026-12-31; learner to verify)
+
+- Agent and model for this part: Claude Code - Claude Opus 5.6.
+- Docker had been stopped. When it started again, the routers crash-looped (`cannot run : /etc/frr/daemons does not exist`): `/etc/frr` was not mounted. Restarting br1-rtr did not fix it; rebuilding with `lab/up.sh` did.
+- After the rebuild, the banner, admin user and SSH settings were applied again on all four routers, with new passwords in the Ubuntu clone's `lab/secrets/` (git-ignored).
+- Then `docker restart clab-valmora-br1-rtr`, with the settings compared before and after. Full output: `evidence/br1-restart.txt`.
+- **Unchanged:** FRR running configuration, saved `frr.conf`, hostname, admin user and its password entry, banner, SSH settings file.
+- **Changed:** sshd was no longer running (port 22 closed) and eth1, eth2 and eth3 were gone, with their addresses. sshd is not started by the router image, and the lab's cables are made by containerlab, not by `docker restart`.
+- So the saved configuration survives a restart, but SSH access does not come back by itself in this lab. A rebuild with `lab/up.sh` also removes the banner, admin user and SSH settings, because they are outside `/etc/frr`.
+- IOS commands that show the same: `show running-config`, `show startup-config`, `show version`, `show ip interface brief`.
+
+- After the test the lab was rebuilt and the settings applied again. Final check on hq-rtr, br1-rtr, br2-rtr and br3-rtr: SSH login as admin works with the banner shown, and Telnet (port 23) fails to connect. Output: `evidence/ssh-telnet-check.txt`.
+
 ## Findings
 
 - n/a (from step 13 onward)
@@ -88,11 +103,11 @@ I verified 5 claims in `evidence/first.pcap` myself:
 
 ## AI-closed check
 
-- (pending - instruction 8)
+- Done on 2026-12-30: see "Instruction 8 (AI-closed check)" below.
 
 ## What was stopped
 
-- none
+- 2026-12-31, Claude Code: a command with `git tag` (settings deny list), one that listed Docker processes and logs (automatic check), and one that listed `lab/secrets/` (denied). The work went on without tags, the process list or the secrets listing.
 
 ## Secret check (2026-12-30)
 
@@ -110,6 +125,7 @@ Missed:
 - Ran: banner+asset VLM-8K4P, adduser admin (uid 1000), sshd with Banner=/etc/issue.net and PermitRootLogin=no, hostname br3-rtr, write memory
 - Found: running and saved config both showed hostname br3-rtr (MATCH), SSH port 22 open, telnet port 23 refused
 - Stuck on: PowerShell quoting for the banner command
+- How long it took: not recorded at the time.
 - Note: after redeploy, banner re-applied on all 4 routers; br3-rtr asset is now VLM-5R6N
 
 ## Reflection
